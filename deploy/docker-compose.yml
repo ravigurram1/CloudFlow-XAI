@@ -1,0 +1,25 @@
+# Local test bed for the autonomous fault-healing loop.
+#
+#   docker compose -f deploy/docker-compose.yml up --build
+#
+# simulator : writes fault-free history once, then appends live telemetry
+#             (with injected faults) to /data/live.csv every few seconds
+# monitor   : fits on the history, re-analyses the live stream on an interval,
+#             logs explanations and (dry-run) healing actions, and keeps the
+#             hash-chained ledger in /data/ledger.jsonl
+# Replace the dry-run actions in examples/live_monitor.py with real ones
+# (kubectl, docker, cloud SDK) once you trust the explanations.
+services:
+  simulator:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    command: ["examples/telemetry_stream.py", "--out", "/data", "--interval", "2"]
+    volumes: [telemetry:/data]
+
+  monitor:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    command: ["examples/live_monitor.py", "--data", "/data", "--interval", "10", "--bandwidth-kbps", "500"]
+    volumes: [telemetry:/data]
+    depends_on: [simulator]
+
+volumes:
+  telemetry:
