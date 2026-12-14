@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudflow-xai"
+version = "0.1.0"
+description = "Explainable anomaly detection, auditable self-healing and adaptive telemetry compression for hybrid cloud"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scikit-learn>=1.1"]
+keywords = ["anomaly detection", "explainable AI", "XAI", "AIOps", "self-healing", "cloud", "compression"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: System :: Monitoring",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+shap = ["shap>=0.41"]
+dev = ["pytest"]
+
+[project.scripts]
+cloudflow = "cloudflow.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cloudflow*"]
